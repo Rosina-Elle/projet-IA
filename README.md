@@ -5,7 +5,6 @@ API FastAPI qui expose le modèle Random Forest (`models/model_retard.pkl`).
 ## Lancer en local
 
 ```bash
-cd api
 python -m venv venv && source venv/bin/activate      # Windows : venv\Scripts\activate
 pip install -r requirements-dev.txt
 uvicorn app.main:app --reload
@@ -52,7 +51,7 @@ Une valeur hors modalités connues (ex. un nouveau transporteur) renvoie une err
 ## Tests
 
 ```bash
-cd api && pytest
+pytest
 ```
 
 Le test `test_fidelite_avec_le_notebook` vérifie que l'API donne les mêmes
@@ -64,4 +63,6 @@ probabilités que le pipeline du notebook sur de vraies lignes du dataset.
 docker build -t api-retards .
 docker run -p 8000:8000 api-retards
 ```
-Rosina (@Rosina-Elle)
+## Contributeurs
+
+- Rosina (@Rosina-Elle)
